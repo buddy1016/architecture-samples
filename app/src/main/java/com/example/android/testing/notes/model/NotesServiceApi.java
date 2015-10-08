@@ -29,4 +29,6 @@ public interface NotesServiceApi {
     }
 
     void getAllNotes(NotesServiceCallback<List<Note>> callback);
+
+    void saveNote(Note note);
 }
