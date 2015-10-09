@@ -16,14 +16,18 @@
 
 package com.example.android.testing.notes.presenter;
 
-import android.support.annotation.NonNull;
-
-import com.example.android.testing.notes.model.Note;
+import java.io.IOException;
 
 /**
  * TODO: javadoc
  */
 public interface AddNotePresenter {
 
-    void saveNote(@NonNull Note note);
+    void saveNote(String title, String description);
+
+    void takePicture() throws IOException;
+
+    void imageAvailable();
+
+    void imageCaptureFailed();
 }
