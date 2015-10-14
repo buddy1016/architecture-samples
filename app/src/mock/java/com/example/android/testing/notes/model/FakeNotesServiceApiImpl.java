@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.example.android.testing.notes.model;
+package com.example.android.testing.notes.data;
 
 import com.google.common.collect.Lists;
 
