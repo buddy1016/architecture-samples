@@ -16,6 +16,5 @@
   -->
 
 <resources>
-    <!-- TODO: add different values for larger screen sizes. -->
     <integer name="num_notes_columns">2</integer>
 </resources>
