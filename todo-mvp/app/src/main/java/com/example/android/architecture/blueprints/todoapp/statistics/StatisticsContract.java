@@ -29,9 +29,9 @@ public interface StatisticsContract {
 
         void showLoadingStatisticsError();
 
-        void setActionListener(StatisticsPresenter mActionsListener);
+        void setActionListener(UserActionsListener listener);
 
-        boolean isInactive();
+        boolean isActive();
     }
 
     interface UserActionsListener {
