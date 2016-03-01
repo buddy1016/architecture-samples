@@ -16,17 +16,24 @@
 
 package com.example.android.architecture.blueprints.todoapp.statistics;
 
+import com.example.android.architecture.blueprints.todoapp.BasePresenter;
+import com.example.android.architecture.blueprints.todoapp.BaseView;
+
 /**
  * This specifies the contract between the view and the presenter.
  */
 public interface StatisticsContract {
 
-    interface View {
+    interface View extends BaseView<Presenter> {
 
         void setProgressIndicator(boolean active);
 
         void showStatistics(int numberOfIncompleteTasks, int numberOfCompletedTasks);
 
         void showLoadingStatisticsError();
+    }
+
+    interface Presenter extends BasePresenter {
+
     }
 }
