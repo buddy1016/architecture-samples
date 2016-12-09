@@ -17,7 +17,6 @@
 package com.example.android.architecture.blueprints.todoapp.addedittask;
 
 import com.example.android.architecture.blueprints.todoapp.BasePresenter;
-import com.example.android.architecture.blueprints.todoapp.BaseView;
 import com.example.android.architecture.blueprints.todoapp.data.Task;
 
 /**
@@ -25,7 +24,7 @@ import com.example.android.architecture.blueprints.todoapp.data.Task;
  */
 public interface AddEditTaskContract {
 
-    interface View extends BaseView<Presenter> {
+    interface View {
 
         void showEmptyTaskError();
 

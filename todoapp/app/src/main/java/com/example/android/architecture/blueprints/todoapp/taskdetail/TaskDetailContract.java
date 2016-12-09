@@ -16,22 +16,16 @@
 
 package com.example.android.architecture.blueprints.todoapp.taskdetail;
 
-import android.support.annotation.Nullable;
-
-import com.example.android.architecture.blueprints.todoapp.BasePresenter;
-import com.example.android.architecture.blueprints.todoapp.BaseView;
-import com.example.android.architecture.blueprints.todoapp.data.Task;
-
 /**
  * This specifies the contract between the view and the presenter.
  */
 public interface TaskDetailContract {
 
-    interface View extends BaseView<Presenter> {
+    interface View {
 
-        void showTask(Task task);
+        //void showTask(Task task);
 
-        void showError();
+        //void showError();
 
         void showTaskDeleted();
 
@@ -41,13 +35,13 @@ public interface TaskDetailContract {
 
         boolean isActive();
     }
-
-    interface Presenter extends BasePresenter {
-
-        void getTask();
-
-        void deleteTask();
-
-        void completeChanged(Task task, boolean isChecked);
-    }
+//
+//    interface Presenter extends BasePresenter {
+//
+//        void getTask();
+//
+//        void deleteTask();
+//
+//        void completeChanged(Task task, boolean isChecked);
+//    }
 }
