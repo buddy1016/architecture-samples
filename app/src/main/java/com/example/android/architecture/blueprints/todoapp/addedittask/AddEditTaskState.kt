@@ -28,8 +28,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.lifecycle.LifecycleOwner
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
+/**
+ * Create and remember a [AddEditTaskState].
+ */
 @Composable
 fun rememberAddEditTaskState(
     taskId: String?,
@@ -41,7 +45,9 @@ fun rememberAddEditTaskState(
     coroutineScope: CoroutineScope = rememberCoroutineScope()
 ): AddEditTaskState {
     val currentOnTaskUpdateState by rememberUpdatedState(onTaskUpdate)
-    return remember(scaffoldState, viewModel, taskId, lifecycleOwner, context, coroutineScope) {
+    // If any of the parameters passed to `remember` change, a new instance of AddEditTaskState
+    // will be created, and the old one will be destroyed.
+    return remember(taskId, viewModel, scaffoldState, lifecycleOwner, context, coroutineScope) {
         AddEditTaskState(
             scaffoldState, viewModel, taskId, currentOnTaskUpdateState,
             lifecycleOwner, context, coroutineScope
@@ -50,7 +56,7 @@ fun rememberAddEditTaskState(
 }
 
 /**
- * Responsible for holding state related to [AddEditTaskScreen] and containing UI-related logic.
+ * Responsible for holding state and containing UI-related logic related to [AddEditTaskScreen].
  */
 @Stable
 class AddEditTaskState(
@@ -62,20 +68,22 @@ class AddEditTaskState(
     context: Context,
     coroutineScope: CoroutineScope
 ) {
+    private var currentSnackbarJob: Job? = null
+
     init {
         // Listen for taskUpdated events
-        viewModel.taskUpdatedEvent.observe(lifecycleOwner) {
-            it.getContentIfNotHandled()?.let {
-                onTaskUpdate()
-            }
+        viewModel.taskUpdatedEvent.observe(lifecycleOwner) { taskUpdated ->
+            if (taskUpdated) onTaskUpdate()
         }
 
-        // Listen for snackbar events
-        viewModel.snackbarText.observe(lifecycleOwner) {
-            it.getContentIfNotHandled()?.let { message ->
-                val snackbarText = context.getString(message)
-                coroutineScope.launch {
+        // Listen for snackbar messages
+        viewModel.snackbarText.observe(lifecycleOwner) { snackbarMessage ->
+            if (snackbarMessage != null) {
+                currentSnackbarJob?.cancel()
+                val snackbarText = context.getString(snackbarMessage)
+                currentSnackbarJob = coroutineScope.launch {
                     scaffoldState.snackbarHostState.showSnackbar(snackbarText)
+                    viewModel.snackbarMessageShown()
                 }
             }
         }
